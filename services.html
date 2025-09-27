@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - FetchCare Pet Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2E8B57;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #2E8B57;
+        }
+
+        .cta-nav {
+            background: #2E8B57;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cta-nav:hover {
+            background: #228B47;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-features li:before {
+            content: "✓";
+            color: #2E8B57;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: #2E8B57;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #228B47;
+            transform: translateY(-2px);
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .package-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .package-description {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .package-features li:before {
+            content: "✓";
+            color: #2E8B57;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            padding: 80px 0;
+            background: #ff6b6b;
+            color: white;
+            text-align: center;
+        }
+
+        .emergency-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-phone {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #2E8B57;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #2E8B57;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🐾 FetchCare</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="cta-nav">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Comprehensive pet care services designed to keep your furry family members healthy, happy, and looking their best.</p>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">Professional Pet Care Services</h2>
+            <p class="section-subtitle">From routine care to specialized treatments, we offer everything your pet needs under one roof.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1560743173-567a3b5658b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2006&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Professional Grooming</h3>
+                        <p class="service-description">Complete grooming services to keep your pet looking and feeling their absolute best.</p>
+                        
+                        <ul class="service-features">
+                            <li>Full service bath and blow dry</li>
+                            <li>Breed-specific hair cuts and styling</li>
+                            <li>Nail trimming and filing</li>
+                            <li>Ear cleaning and plucking</li>
+                            <li>Teeth brushing and oral care</li>
+                            <li>Flea and tick treatments</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting at $45</div>
+                        <a href="contact.html" class="btn-primary">Book Grooming</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1628407983038-f0473bf5ee4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2126&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Veterinary Care</h3>
+                        <p class="service-description">Comprehensive medical care from routine wellness to complex surgical procedures.</p>
+                        
+                        <ul class="service-features">
+                            <li>Annual wellness examinations</li>
+                            <li>Vaccination programs</li>
+                            <li>Dental cleanings and extractions</li>
+                            <li>Surgical procedures</li>
+                            <li>Diagnostic imaging and lab work</li>
+                            <li>Chronic disease management</li>
+                        </ul>
+                        
+                        <div class="service-price">From $85</div>
+                        <a href="contact.html" class="btn-primary">Schedule Checkup</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Pet Boarding</h3>
+                        <p class="service-description">Safe, comfortable overnight accommodations with 24/7 supervision and care.</p>
+                        
+                        <ul class="service-features">
+                            <li>Climate-controlled facilities</li>
+                            <li>Individual attention and playtime</li>
+                            <li>Medication administration</li>
+                            <li>Daily exercise and walks</li>
+                            <li>Comfortable bedding and toys</li>
+                            <li>Regular health monitoring</li>
+                        </ul>
+                        
+                        <div class="service-price">$65 per night</div>
+                        <a href="contact.html" class="btn-primary">Reserve Boarding</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Training Programs</h3>
+                        <p class="service-description">Professional training programs using positive reinforcement techniques.</p>
+                        
+                        <ul class="service-features">
+                            <li>Puppy socialization classes</li>
+                            <li>Basic obedience training</li>
+                            <li>Advanced command training</li>
+                            <li>Behavioral modification</li>
+                            <li>Private one-on-one sessions</li>
+                            <li>Group training classes</li>
+                        </ul>
+                        
+                        <div class="service-price">$80 per session</div>
+                        <a href="contact.html" class="btn-primary">Start Training</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2064&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Wellness Programs</h3>
+                        <p class="service-description">Comprehensive preventive care programs to keep your pet healthy year-round.</p>
+                        
+                        <ul class="service-features">
+                            <li>Monthly health assessments</li>
+                            <li>Nutritional counseling</li>
+                            <li>Weight management programs</li>
+                            <li>Senior pet care plans</li>
+                            <li>Parasite prevention</li>
+                            <li>Early disease detection</li>
+                        </ul>
+                        
+                        <div class="service-price">$120 per month</div>
+                        <a href="contact.html" class="btn-primary">Join Program</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">Pet Taxi Service</h3>
+                        <p class="service-description">Safe, reliable transportation for vet visits, grooming, and other appointments.</p>
+                        
+                        <ul class="service-features">
+                            <li>Door-to-door pickup and delivery</li>
+                            <li>Climate-controlled vehicles</li>
+                            <li>Experienced pet handlers</li>
+                            <li>Special needs accommodation</li>
+                            <li>Emergency transportation</li>
+                            <li>Multiple pet transport</li>
+                        </ul>
+                        
+                        <div class="service-price">$25 per trip</div>
+                        <a href="contact.html" class="btn-primary">Book Transport</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="packages-section">
+        <div class="container">
+            <h2 class="section-title">Care Packages</h2>
+            <p class="section-subtitle">Comprehensive care packages designed to save you money while providing the best care for your pet.</p>
+            
+            <div class="package-card">
+                <h3 class="package-title">Complete Care Package</h3>
+                <div class="package-price">$199/month</div>
+                <p class="package-description">Everything your pet needs for optimal health and happiness in one convenient package.</p>
+                
+                <ul class="package-features">
+                    <li>Monthly wellness examination</li>
+                    <li>Bi-weekly professional grooming</li>
+                    <li>Weekly training sessions</li>
+                    <li>Unlimited nail trims</li>
+                    <li>20% discount on all additional services</li>
+                    <li>Priority booking for all appointments</li>
+                    <li>24/7 emergency consultation line</li>
+                </ul>
+                
+                <a href="contact.html" class="btn-primary">Subscribe Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-content">
+                <h2> 24/7 Emergency Care</h2>
+                <p>When your pet needs immediate care, we're here for you around the clock.</p>
+                <a href="tel:555-911-PETS" class="emergency-phone">(555) 911-PETS</a>
+                <p>Emergency services available 24 hours a day, 7 days a week</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FetchCare Pet Services</h3>
+                    <p>Professional pet care services you can trust. We treat your pets like family.</p>
+                    <p> 123 Pet Care Lane, City, State 12345</p>
+                    <p> (555) 123-PETS</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="blog.html">Pet Care Tips</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="services.html">Pet Grooming</a>
+                    <a href="services.html">Veterinary Care</a>
+                    <a href="services.html">Pet Boarding</a>
+                    <a href="services.html">Training Programs</a>
+                    <a href="services.html">Emergency Care</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Hours</h3>
+                    <p>Monday - Friday: 8AM - 6PM</p>
+                    <p>Saturday: 9AM - 4PM</p>
+                    <p>Sunday: 10AM - 2PM</p>
+                    <p style="color: #2E8B57; font-weight: bold;">24/7 Emergency Care</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 FetchCare Pet Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
